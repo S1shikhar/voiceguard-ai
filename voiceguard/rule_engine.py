@@ -5,7 +5,7 @@ RULES = [
     {
         "category": "guaranteed_return",
         "severity": "High",
-        "pattern": r"\b(guarantee|guaranteed|risk-free)\b.{0,80}\b(return|profit|investment)\b",
+        "pattern": r"\b(guarantee|guaranteed|risk-free)\b[^.!?]{0,80}\b(return|profit|investment)\b",
         "description": "Potential unconditional financial return guarantee."
     },
     {
