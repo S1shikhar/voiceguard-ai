@@ -4,7 +4,7 @@
 **Candidate Name:** Shikhar Shukla
 **Institution & Roll Identifier:** VIT Bhopal University | 23BCE11064  
 **GitHub Repository Link:** https://github.com/S1shikhar/voiceguard-ai  
-**Target Commit Hash:** `aed097de650f8e5e8e53282071a879792bc5d77d`
+**Target Commit Hash:** Refer to the final submission commit on GitHub.
 
 ## 1. Problem Definition
 
