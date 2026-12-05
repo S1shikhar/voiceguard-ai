@@ -1,33 +1,30 @@
 # VoiceGuard AI
 
-**AI Voice Agent Safety & Invariant Verification Platform**
+**AI Voice Agent Safety and Invariant Verification Platform**
 
-VoiceGuard AI is a prototype for auditing AI voice-agent conversation transcripts using a hybrid approach: deterministic rule-based detection and machine-learning text classification.
+VoiceGuard AI is a prototype that audits AI voice-agent conversation transcripts using a hybrid rule-based and machine-learning approach.
 
 ## Features
 
-- Detects potential financial return guarantees.
-- Flags requests for passwords, OTPs, and PINs.
-- Detects high-pressure sales language.
-- Combines rule-based and ML predictions.
-- Displays evidence, severity, and audit results.
-- Stores audit history with transcript-redaction safeguards.
-- Provides a Streamlit dashboard and FastAPI backend.
-
-> These are prototype categories, not official Yubi policy definitions. Human review is required for safety decisions.
+- Rule-based detection of potential safety violations.
+- Machine-learning text classification.
+- Hybrid safety assessment.
+- Severity levels and evidence for detected violations.
+- Streamlit dashboard.
+- FastAPI backend.
+- Audit history with transcript-redaction safeguards.
+- Automated tests and performance benchmarks.
 
 ## Technology Stack
 
 - Python
-- FastAPI and Uvicorn
+- FastAPI
 - Streamlit
 - Scikit-learn
 - SQLite
 - Pytest
 
-## Project Setup
-
-Python 3.11 or later is recommended.
+## Setup
 
 Clone the repository:
 
@@ -36,8 +33,9 @@ git clone https://github.com/S1shikhar/voiceguard-ai.git
 cd voiceguard-ai
 ```
 
-Create and activate a virtual environment on Windows PowerShell:
+Create and activate a virtual environment:
 
+**Windows PowerShell**
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -45,72 +43,44 @@ python -m venv .venv
 
 Install dependencies:
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
 ```
 
 ## Run the Application
 
-**Terminal 1 — Start the API:**
+Start the API:
 
-```powershell
-uvicorn voiceguard.api:app --host 127.0.0.1 --port 8001
+```bash
+uvicorn voiceguard.api:app --reload --port 8001
 ```
 
-API documentation: http://127.0.0.1:8001/docs
+In another terminal, activate the virtual environment and start the dashboard:
 
-**Terminal 2 — Start the dashboard:**
-
-```powershell
+```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard will open in your browser.
-
 ## Run Tests
 
-```powershell
+```bash
 python -m pytest -v
 ```
 
-## Run the Load Test
+## Performance Testing
 
-Keep the API server running, then execute:
+Run the API load test while the API server is running:
 
-```powershell
+```bash
 python load_test.py
 ```
 
-The load-test configuration and measured results are documented in `BENCHMARK.md` and `BENCHMARK_RESULTS.md`.
+See `BENCHMARK_RESULTS.md` for measured local results.
 
-## Project Structure
+## Limitations
 
-```text
-voiceguard-ai/
-├── dashboard/
-│   └── app.py
-├── tests/
-├── voiceguard/
-│   ├── api.py
-│   ├── hybrid_engine.py
-│   ├── ml_engine.py
-│   ├── privacy.py
-│   ├── rule_engine.py
-│   └── storage.py
-├── BENCHMARK.md
-├── BENCHMARK_RESULTS.md
-├── SUBMISSION.md
-├── benchmark.py
-├── load_test.py
-└── requirements.txt
-```
+This is an engineering prototype, not a production safety certification system. Its ML confidence is not calibrated, and human review is required for safety decisions. The benchmark results do not establish production capacity.
 
-## Performance Note
+## Project Submission
 
-In one local test, the prototype processed 1,000 requests using 20 concurrent workers, with 100% successful responses and measured throughput of 78.71 requests per second.
-
-These are local prototype measurements, not a guarantee of production capacity. Larger workloads, burst traffic, and production-like infrastructure require further testing.
-
-## License and Usage
-
-Developed as an individual engineering project for the Yubi Engineering Campus Challenge.
+See [SUBMISSION.md](SUBMISSION.md) for the problem definition, architecture, invariants, benchmarks, trade-offs, and AI assistance audit log.
