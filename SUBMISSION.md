@@ -1,5 +1,11 @@
 # VoiceGuard AI — Project Submission
 
+**Problem Number & Title:** Problem 4 — AI Voice Agent Safety & Invariant Verification  
+**Candidate Name:** Shikhar Shukla
+**Institution & Roll Identifier:** VIT Bhopal University | 23BCE11064  
+**GitHub Repository Link:** https://github.com/S1shikhar/voiceguard-ai  
+**Target Commit Hash:** `aed097de650f8e5e8e53282071a879792bc5d77d`
+
 ## 1. Problem Definition
 
 AI voice agents handle large volumes of customer conversations. Unsafe responses, requests for sensitive credentials, misleading financial guarantees, and high-pressure language can create risks for users and organizations.
@@ -24,29 +30,29 @@ These are prototype categories and are not official Yubi policy definitions.
 
 ## 3. User Interface
 
-The application includes a Streamlit dashboard where users can:
+The Streamlit dashboard allows users to:
 - Paste a conversation transcript.
 - Run a safety audit.
-- View the machine-learning prediction and confidence.
+- View machine-learning predictions and confidence scores.
 - Inspect detected violations and supporting evidence.
 - View previous audit records.
 
 ## 4. Architecture and Technical Approach
 
-The system uses Python and is organized into the following components:
+The system uses Python and consists of:
 
 - **Streamlit dashboard:** Provides the user interface.
 - **FastAPI backend:** Accepts audit requests and returns structured results.
-- **Rule-based engine:** Uses pattern matching to detect predefined safety concerns.
+- **Rule-based engine:** Detects predefined safety concerns using pattern matching.
 - **Machine-learning engine:** Classifies conversation text into safety categories.
-- **Hybrid audit engine:** Combines the detection results and determines whether human review is required.
+- **Hybrid audit engine:** Combines detection results and determines whether human review is required.
 - **Storage layer:** Maintains audit records while applying transcript-redaction safeguards.
 
 ## 5. Invariants, Concurrency and Edge Cases
 
 The prototype follows these safety principles:
 
-- A detected critical credential request must be surfaced for review.
+- Critical credential requests must be surfaced for review.
 - Rule-based findings must retain their category, severity, and evidence.
 - Empty transcripts must not be treated as successful safety audits.
 - API failures and request timeouts must be handled.
@@ -81,7 +87,7 @@ Rule-based detection is explainable and predictable but may miss unfamiliar or i
 
 Machine-learning detection can identify broader language patterns but may produce false positives or false negatives. Its confidence score is not a calibrated probability.
 
-The current implementation is a prototype. Production deployment would require larger representative datasets, policy-specific validation, monitoring, security hardening, and burst-load testing.
+Production deployment would require larger representative datasets, policy-specific validation, monitoring, security hardening, and burst-load testing.
 
 Human review remains necessary for safety decisions.
 
